@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>臻叙 ZHENXU — 雅叙短长文与影像创作空间</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: {
+              DEFAULT: '#FAF8F4',
+              soft: '#F5F1EA',
+              card: '#FFFFFF',
+              deep: '#EFE9DE'
+            },
+            champagne: {
+              DEFAULT: '#C5A059',
+              dark: '#B08D44',
+              bright: '#D4AF37',
+              pale: '#F3E8CE',
+              mist: '#FBF7EE'
+            },
+            espresso: {
+              DEFAULT: '#1E1B18',
+              light: '#3A342E'
+            },
+            taupe: {
+              DEFAULT: '#6E665F',
+              muted: '#8F867D'
+            },
+            hairline: '#E6DEC8'
+          },
+          fontFamily: {
+            serifcn: ['"Noto Serif SC"', 'serif'],
+            display: ['"Cormorant Garamond"', '"Playfair Display"', '"Noto Serif SC"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Inter"', '"PingFang SC"', 'sans-serif']
+          },
+          boxShadow: {
+            luxury: '0 14px 40px -12px rgba(30, 27, 24, 0.08)',
+            goldglow: '0 8px 28px -6px rgba(197, 160, 89, 0.25)',
+            modal: '0 24px 64px -16px rgba(30, 27, 24, 0.18)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* 自定义滚动条与精致细腻视觉细节 */
+    html {
+      scroll-behavior: smooth;
+      background-color: #FAF8F4;
+      color: #1E1B18;
+    }
+    body {
+      font-family: "Plus Jakarta Sans", "Inter", "PingFang SC", sans-serif;
+      background-color: #FAF8F4;
+      color: #1E1B18;
+      overflow-x: hidden;
+    }
+    .font-editorial {
+      font-family: "Noto Serif SC", "Cormorant Garamond", serif;
+    }
+    .gold-gradient-text {
+      background: linear-gradient(125deg, #9F7B34 0%, #C5A059 45%, #D8BA74 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #C8A45D 0%, #B38E45 100%);
+      color: #FFFFFF;
+      transition: all 0.25s ease;
+    }
+    .gold-btn:hover {
+      background: linear-gradient(135deg, #D1B06C 0%, #A48039 100%);
+      box-shadow: 0 8px 22px -6px rgba(176, 141, 68, 0.45);
+      transform: translateY(-1px);
+    }
+    .glass-header {
+      background: rgba(250, 248, 244, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid #E6DEC8;
+    }
+    .luxury-card {
+      background: #FFFFFF;
+      border: 1px solid #E6DEC8;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .luxury-card:hover {
+      transform: translateY(-2px);
+      border-color: #D6C59E;
+      box-shadow: 0 16px 38px -14px rgba(30, 27, 24, 0.09);
+    }
+    .article-prose p {
+      margin-bottom: 1.15rem;
+      line-height: 1.9;
+      letter-spacing: 0.015em;
+    }
+    /* 隐藏原生滚动条但保留滑动能力 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-champagne/25 selection:text-espresso">
+
+  <!-- 顶部导航栏 -->
+  <header class="glass-header sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3">
+      <!-- 品牌标识与臻叙 SVG 徽标 -->
+      <button
+        type="button"
+        onclick="switchSection('feed')"
+        class="flex items-center gap-3 text-left group focus:outline-none rounded-xl p-1"
+      >
+        <div class="w-10 h-10 rounded-xl bg-champagne-mist border border-champagne/50 flex items-center justify-center shadow-sm group-hover:border-champagne transition">
+          <!-- 臻叙专属香槟金几何折页与印章徽标 -->
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M6 7.5C6 6.11929 7.11929 5 8.5 5H23.5C24.8807 5 26 6.11929 26 7.5V24.5C26 25.8807 24.8807 27 23.5 27H8.5C7.11929 27 6 25.8807 6 24.5V7.5Z" stroke="#B08D44" stroke-width="1.6"/>
+            <path d="M10.5 11.5H21.5" stroke="#C5A059" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M10.5 16.5L16 13.5L21.5 16.5L16 22.5L10.5 16.5Z" fill="#F3E8CE" stroke="#B08D44" stroke-width="1.35" stroke-linejoin="round"/>
+            <circle cx="16" cy="17.2" r="1.4" fill="#9F7B34"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-baseline gap-1.5">
+            <span class="font-editorial text-xl sm:text-2xl font-semibold tracking-wider text-espresso">臻叙</span>
+            <span class="hidden sm:inline-block font-display text-xs tracking-[0.22em] text-champagne-dark font-semibold">ZHENXU</span>
+          </div>
+          <p class="hidden md:block text-[11px] text-taupe-muted tracking-wide">短长文 · 影像沙龙 · 雅叙共创</p>
+        </div>
+      </button>
+
+      <!-- 主导航标签 -->
+      <nav class="flex items-center gap-1 sm:gap-2 bg-ivory-soft/90 border border-hairline p-1 rounded-full">
+        <button
+          id="nav-feed"
+          type="button"
+          onclick="switchSection('feed')"
+          class="nav-pill px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition bg-white text-espresso shadow-xs border border-hairline"
+        >
+          精选流
+        </button>
+        <button
+          id="nav-salon"
+          type="button"
+          onclick="switchSection('salon')"
+          class="nav-pill px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition text-taupe hover:text-espresso"
+        >
+          长文与影像
+        </button>
+        <button
+          id="nav-publish"
+          type="button"
+          onclick="openPublishModal()"
+          class="px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition gold-btn flex items-center gap-1.5"
+        >
+          <i class="fa-solid fa-feather-pointed text-[11px]"></i>
+          <span>发布作品</span>
+        </button>
+      </nav>
+
+      <!-- 右侧功能区：云端漫游、收益账单、会员账户 -->
+      <div class="flex items-center gap-2">
+        <!-- 跨设备同步云端漫游状态按钮 -->
+        <button
+          type="button"
+          onclick="openCloudModal()"
+          title="跨设备同步云端漫游"
+          class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-champagne-mist hover:bg-champagne-pale/60 border border-champagne/40 text-xs text-espresso transition"
+        >
+          <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+          <span id="header-sync-label" class="font-medium">云端漫游 · 已同步</span>
+        </button>
+
+        <!-- 创作者收益与结算账单 -->
+        <button
+          type="button"
+          onclick="openLedgerModal()"
+          title="创作者收益与结算明细"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-ivory-soft border border-hairline text-xs sm:text-sm text-espresso transition"
+        >
+          <i class="fa-solid fa-coins text-champagne-dark text-xs"></i>
+          <span class="hidden sm:inline font-medium">收益账单</span>
+        </button>
+
+        <!-- 会员注册 / 登录 / 已登录记忆态 -->
+        <button
+          id="account-header-btn"
+          type="button"
+          onclick="openAuthModal()"
+          class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-white hover:bg-ivory-soft border border-hairline transition"
+        >
+          <img
+            id="header-avatar"
+            src="https://placehold.co/64x64/F3E8CE/9F7B34?text=叙"
+            onerror="this.src='https://placehold.co/64x64/F3E8CE/9F7B34?text=叙'"
+            alt="用户头像"
+            class="w-7 h-7 rounded-full object-cover border border-champagne/50"
+          />
+          <span id="header-username" class="text-xs sm:text-sm font-medium text-espresso max-w-[84px] truncate">注册 / 登录</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 轻提示 Toast 横幅（替代 alert） -->
+  <div id="toast-container" class="fixed top-20 right-4 sm:right-6 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- 主内容区 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- 优雅题头与云端漫游快捷条 -->
+    <section class="mb-7 rounded-3xl bg-white border border-hairline p-5 sm:p-7 shadow-luxury relative overflow-hidden">
+      <div class="absolute -right-14 -top-14 w-56 h-56 rounded-full bg-champagne-mist pointer-events-none"></div>
+      <div class="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-champagne-mist border border-champagne/40 text-[11px] sm:text-xs text-champagne-dark font-medium mb-3">
+            <i class="fa-solid fa-sparkles"></i>
+            <span>象牙白与香槟金 · 短长文随笔 · 高清影像 · 跨端云漫游</span>
+          </div>
+          <h1 class="font-editorial text-2xl sm:text-3xl lg:text-4xl font-semibold text-espresso leading-snug">
+            在静谧叙事里安放思想，让每一次共鸣都有回响
+          </h1>
+          <p class="mt-2.5 text-xs sm:text-sm text-taupe leading-relaxed">
+            支持短文随笔、深度长文与本地/在线影像发布，内置会员记忆档案、多端云端漫游同步及多种支付方式的创作打赏与解锁机制。
+          </p>
+        </div>
+
+        <!-- 右侧跨端记忆状态卡片 -->
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 bg-ivory-soft/90 border border-hairline rounded-2xl p-3.5 sm:p-4 shrink-0">
+          <div class="flex-1 min-w-[140px]">
+            <div class="text-[11px] text-taupe-muted">当前漫游空间</div>
+            <div id="hero-roaming-code" class="text-xs sm:text-sm font-semibold text-espresso mt-0.5 font-mono">ZX-SPACE-8842</div>
+            <div id="hero-last-sync" class="text-[11px] text-champagne-dark mt-0.5">本地与云端已实时记忆</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="syncToCloudNow(true)"
+              class="px-3 py-2 rounded-xl bg-white hover:bg-champagne-mist border border-hairline text-xs font-medium text-espresso transition flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-cloud-arrow-up text-champagne-dark"></i>
+              <span>同步云端</span>
+            </button>
+            <button
+              type="button"
+              onclick="openCloudModal()"
+              class="px-3 py-2 rounded-xl gold-btn text-xs font-medium flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-mobile-screen-button"></i>
+              <span>云端漫游</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图一：精选流（短文 / 长文 / 影像） -->
+    <section id="view-feed" class="space-y-6">
+      <!-- 筛选与搜索栏 -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-ivory-soft/80 border border-hairline p-3 sm:p-4 rounded-2xl">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0">
+          <button
+            type="button"
+            data-filter="all"
+            onclick="setCategoryFilter('all')"
+            class="filter-tab px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition gold-btn shrink-0"
+          >
+            全部作品
+          </button>
+          <button
+            type="button"
+            data-filter="short"
+            onclick="setCategoryFilter('short')"
+            class="filter-tab px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition bg-white text-taupe hover:text-espresso border border-hairline shrink-0"
+          >
+            <i class="fa-regular fa-note-sticky mr-1 text-champagne-dark"></i>短文随笔
+          </button>
+          <button
+            type="button"
+            data-filter="essay"
+            onclick="setCategoryFilter('essay')"
+            class="filter-tab px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition bg-white text-taupe hover:text-espresso border border-hairline shrink-0"
+          >
+            <i class="fa-regular fa-file-lines mr-1 text-champagne-dark"></i>深度长文
+          </button>
+          <button
+            type="button"
+            data-filter="video"
+            onclick="setCategoryFilter('video')"
+            class="filter-tab px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition bg-white text-taupe hover:text-espresso border border-hairline shrink-0"
+          >
+            <i class="fa-solid fa-video mr-1 text-champagne-dark"></i>影像纪实
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <div class="relative flex-1 sm:w-64">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-taupe-muted text-xs"></i>
+            <input
+              id="search-input"
+              type="text"
+              oninput="renderWorks()"
+              placeholder="搜索标题、创作者或关键词..."
+              class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-white border border-hairline text-xs sm:text-sm text-espresso placeholder:text-taupe-muted focus:outline-none focus:border-champagne"
+            />
+          </div>
+          <select
+            id="sort-select"
+            onchange="renderWorks()"
+            class="px-3 py-2 rounded-xl bg-white border border-hairline text-xs sm:text-sm text-espresso focus:outline-none focus:border-champagne"
+          >
+            <option value="featured">编辑精选</option>
+            <option value="tips">打赏热度</option>
+            <option value="newest">最新发布</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 主内容双栏布局：左侧作品流 + 右侧创作者与云端档案侧栏 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div id="works-container" class="lg:col-span-8 space-y-5">
+          <!-- 动态渲染作品卡片 -->
+        </div>
+
+        <!-- 右侧侧栏 -->
+        <aside class="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
+          <!-- 个人记忆与快捷创作卡片 -->
+          <div class="luxury-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold tracking-wider uppercase text-champagne-dark">个人记忆档案</span>
+              <button type="button" onclick="openAuthModal()" class="text-xs text-taupe hover:text-espresso underline">
+                管理资料
+              </button>
+            </div>
+            <div id="sidebar-user-card" class="space-y-3">
+              <!-- JS 动态填充 -->
+            </div>
+          </div>
+
+          <!-- 雅叙创作者打赏榜 -->
+          <div class="luxury-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-editorial text-lg font-semibold text-espresso">本周共鸣创作者</h3>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-champagne-mist text-champagne-dark border border-champagne/30">
+                实时回响
+              </span>
+            </div>
+            <div id="top-creators-list" class="space-y-3.5">
+              <!-- JS 动态填充 -->
+            </div>
+          </div>
+
+          <!-- 跨设备同步云端漫游说明卡 -->
+          <div class="rounded-2xl bg-champagne-mist/80 border border-champagne/40 p-5">
+            <div class="flex items-center gap-2 text-espresso font-semibold text-sm mb-1.5">
+              <i class="fa-solid fa-wand-magic-sparkles text-champagne-dark"></i>
+              <span>跨设备同步云端漫游</span>
+            </div>
+            <p class="text-xs text-taupe leading-relaxed mb-3.5">
+              无论切换手机、平板或电脑浏览器，均可凭漫游密钥一键推送或拉取您的注册档案、已解锁长文、打赏记录与发布作品。
+            </p>
+            <button
+              type="button"
+              onclick="openCloudModal()"
+              class="w-full py-2.5 rounded-xl bg-white hover:bg-ivory-soft border border-champagne/50 text-xs font-medium text-espresso transition"
+            >
+              打开云端漫游控制台
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 视图二：长文与影像沙龙 -->
+    <section id="view-salon" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-hairline rounded-2xl p-5">
+        <div>
+          <h2 class="font-editorial text-2xl font-semibold text-espresso">长文与影像典藏沙龙</h2>
+          <p class="text-xs sm:text-sm text-taupe mt-1">专注沉淀深度阅读文本与高质感短片影像，支持上传本地视频或点播样片。</p>
+        </div>
+        <button
+          type="button"
+          onclick="openPublishModal('video')"
+          class="gold-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium inline-flex items-center gap-2 self-start sm:self-auto"
+        >
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <span>上传视频 / 撰写长文</span>
+        </button>
+      </div>
+
+      <div id="salon-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- 动态渲染长文与影像精选 -->
+      </div>
+    </section>
+  </main>
+
+  <!-- 精致页脚 -->
+  <footer class="border-t border-hairline bg-white mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-taupe">
+      <div class="flex items-center gap-2.5">
+        <span class="font-editorial text-base font-semibold text-espresso">臻叙 ZHENXU</span>
+        <span>·</span>
+        <span>象牙白与香槟金美学创作空间</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <button type="button" onclick="openCloudModal()" class="hover:text-espresso transition">跨设备云端漫游</button>
+        <button type="button" onclick="openLedgerModal()" class="hover:text-espresso transition">创作者收益与结算</button>
+        <button type="button" onclick="openAuthModal()" class="hover:text-espresso transition">会员记忆中心</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- 模态框 1：全文阅读 / 影像沉浸鉴赏弹窗 -->
+  <!-- ========================================================= -->
+  <div id="reader-modal" class="fixed inset-0 z-50 hidden bg-espresso/45 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-ivory border border-hairline rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-modal overflow-hidden">
+      <div class="px-5 sm:px-7 py-4 bg-white border-b border-hairline flex items-center justify-between gap-3">
+        <div id="reader-badge" class="text-xs font-medium text-champagne-dark">深度长文</div>
+        <button type="button" onclick="closeModal('reader-modal')" class="w-8 h-8 rounded-full bg-ivory-soft hover:bg-ivory-deep flex items-center justify-center text-taupe hover:text-espresso">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="reader-body" class="p-5 sm:p-8 overflow-y-auto space-y-5">
+        <!-- 动态填充阅读或视频详情 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 模态框 2：发布作品弹窗（支持短文 / 长文 / 上传本地视频或链接） -->
+  <!-- ========================================================= -->
+  <div id="publish-modal" class="fixed inset-0 z-50 hidden bg-espresso/45 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-ivory border border-hairline rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-modal overflow-hidden">
+      <div class="px-6 py-4 bg-white border-b border-hairline flex items-center justify-between">
+        <div>
+          <h3 class="font-editorial text-xl font-semibold text-espresso">发布新作品</h3>
+          <p class="text-xs text-taupe">支持短文随笔、深度长文以及本地视频文件上传与打赏设置</p>
+        </div>
+        <button type="button" onclick="closeModal('publish-modal')" class="w-8 h-8 rounded-full bg-ivory-soft hover:bg-ivory-deep flex items-center justify-center text-taupe hover:text-espresso">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="publish-form" onsubmit="handlePublishSubmit(event)" class="p-6 overflow-y-auto space-y-4">
+        <!-- 体裁切换 -->
+        <div>
+          <label class="block text-xs font-medium text-espresso mb-2">选择作品形态</label>
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" data-type="short" onclick="selectPublishType('short')" class="pub-type-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium border border-champagne bg-champagne-mist text-espresso">
+              短文随笔
+            </button>
+            <button type="button" data-type="essay" onclick="selectPublishType('essay')" class="pub-type-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium border border-hairline bg-white text-taupe">
+              深度长文
+            </button>
+            <button type="button" data-type="video" onclick="selectPublishType('video')" class="pub-type-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium border border-hairline bg-white text-taupe">
+              影像视频
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-espresso mb-1.5">作品标题</label>
+          <input
+            id="pub-title"
+            type="text"
+            required
+            placeholder="例如：午后香槟色的光影与独处时刻"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-hairline text-sm focus:outline-none focus:border-champagne"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-espresso mb-1.5">标签关键词（逗号分隔）</label>
+          <input
+            id="pub-tags"
+            type="text"
+            placeholder="美学, 生活随想, 影像"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-hairline text-sm focus:outline-none focus:border-champagne"
+          />
+        </div>
+
+        <!-- 视频专属上传区 -->
+        <div id="pub-video-section" class="hidden space-y-3 p-4 rounded-2xl bg-white border border-hairline">
+          <label class="block text-xs font-semibold text-espresso">上传本地视频文件（支持 MP4 / WebM / MOV）</label>
+          <input
+            id="pub-video-file"
+            type="file"
+            accept="video/*"
+            onchange="handleVideoFileChange(event)"
+            class="block w-full text-xs text-taupe file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-medium file:bg-champagne-mist file:text-espresso hover:file:bg-champagne-pale"
+          />
+          <div id="pub-video-preview-wrap" class="hidden">
+            <video id="pub-video-preview" controls class="w-full max-h-56 rounded-xl bg-espresso object-contain"></video>
+            <p id="pub-video-meta" class="text-[11px] text-taupe-muted mt-1"></p>
+          </div>
+          <div>
+            <label class="block text-xs text-taupe mb-1">或填写在线视频链接（可选，未选本地文件时使用）</label>
+            <input
+              id="pub-video-url"
+              type="url"
+              placeholder="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+              class="w-full px-3.5 py-2 rounded-xl bg-ivory-soft border border-hairline text-xs focus:outline-none focus:border-champagne"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label id="pub-content-label" class="block text-xs font-medium text-espresso mb-1.5">正文内容 / 创作说明</label>
+          <textarea
+            id="pub-content"
+            rows="6"
+            required
+            placeholder="写下您的短文随想、深度长文段落，或为视频作品补充叙事说明..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-hairline text-sm leading-relaxed focus:outline-none focus:border-champagne"
+          ></textarea>
+        </div>
+
+        <!-- 长文付费解锁门槛（可选） -->
+        <div id="pub-paywall-section" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-white border border-hairline">
+          <div>
+            <label class="block text-xs font-medium text-espresso mb-1">全文解锁价（元，0 表示免费阅读可打赏）</label>
+            <input
+              id="pub-unlock-price"
+              type="number"
+              min="0"
+              step="0.1"
+              value="0"
+              class="w-full px-3 py-2 rounded-xl bg-ivory-soft border border-hairline text-sm focus:outline-none focus:border-champagne"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-espresso mb-1">免费试读字数</label>
+            <input
+              id="pub-preview-chars"
+              type="number"
+              min="60"
+              step="20"
+              value="160"
+              class="w-full px-3 py-2 rounded-xl bg-ivory-soft border border-hairline text-sm focus:outline-none focus:border-champagne"
+            />
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeModal('publish-modal')" class="px-4 py-2.5 rounded-xl bg-white border border-hairline text-xs sm:text-sm text-taupe hover:text-espresso">
+            取消
+          </button>
+          <button type="submit" class="gold-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium">
+            发布并同步记忆
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 模态框 3：打赏 / 全文解锁支付弹窗（含多种付款方式与分成说明） -->
+  <!-- ========================================================= -->
+  <div id="tip-modal" class="fixed inset-0 z-50 hidden bg-espresso/45 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-ivory border border-hairline rounded-3xl max-w-md w-full shadow-modal overflow-hidden">
+      <div class="px-6 py-4 bg-white border-b border-hairline flex items-center justify-between">
+        <div>
+          <h3 id="tip-modal-title" class="font-editorial text-xl font-semibold text-espresso">心意打赏</h3>
+          <p id="tip-modal-subtitle" class="text-xs text-taupe">感谢创作者的用心表达</p>
+        </div>
+        <button type="button" onclick="closeModal('tip-modal')" class="w-8 h-8 rounded-full bg-ivory-soft hover:bg-ivory-deep flex items-center justify-center text-taupe hover:text-espresso">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <!-- 快捷金额选择 -->
+        <div>
+          <label class="block text-xs font-medium text-espresso mb-2">选择金额（CNY）</label>
+          <div class="grid grid-cols-4 gap-2">
+            <button type="button" onclick="setTipAmount(9.9)" class="tip-preset py-2.5 rounded-xl border border-hairline bg-white text-xs sm:text-sm font-semibold text-espresso hover:border-champagne">¥9.9</button>
+            <button type="button" onclick="setTipAmount(28)" class="tip-preset py-2.5 rounded-xl border border-champagne bg-champagne-mist text-xs sm:text-sm font-semibold text-espresso">¥28</button>
+            <button type="button" onclick="setTipAmount(68)" class="tip-preset py-2.5 rounded-xl border border-hairline bg-white text-xs sm:text-sm font-semibold text-espresso hover:border-champagne">¥68</button>
+            <button type="button" onclick="setTipAmount(128)" class="tip-preset py-2.5 rounded-xl border border-hairline bg-white text-xs sm:text-sm font-semibold text-espresso hover:border-champagne">¥128</button>
+          </div>
+          <div class="mt-2.5">
+            <input
+              id="tip-custom-amount"
+              type="number"
+              min="1"
+              step="0.1"
+              value="28"
+              oninput="updateTipAllocationPreview()"
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-hairline text-sm font-medium text-espresso focus:outline-none focus:border-champagne"
+            />
+          </div>
+        </div>
+
+        <!-- 付款方式选择 -->
+        <div>
+          <label class="block text-xs font-medium text-espresso mb-2">选择付款方式</label>
+          <div id="payment-method-grid" class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-pay="微信支付" onclick="selectPaymentMethod('微信支付')" class="pay-method-btn flex items-center gap-2 p-2.5 rounded-xl border border-champagne bg-champagne-mist text-xs font-medium text-espresso">
+              <i class="fa-brands fa-weixin text-emerald-600 text-base"></i>
+              <span>微信支付</span>
+            </button>
+            <button type="button" data-pay="支付宝" onclick="selectPaymentMethod('支付宝')" class="pay-method-btn flex items-center gap-2 p-2.5 rounded-xl border border-hairline bg-white text-xs font-medium text-espresso">
+              <i class="fa-brands fa-alipay text-sky-600 text-base"></i>
+              <span>支付宝</span>
+            </button>
+            <button type="button" data-pay="银联 / 国际卡" onclick="selectPaymentMethod('银联 / 国际卡')" class="pay-method-btn flex items-center gap-2 p-2.5 rounded-xl border border-hairline bg-white text-xs font-medium text-espresso">
+              <i class="fa-regular fa-credit-card text-champagne-dark text-sm"></i>
+              <span>银联 / 国际卡</span>
+            </button>
+            <button type="button" data-pay="雅叙余额账户" onclick="selectPaymentMethod('雅叙余额账户')" class="pay-method-btn flex items-center gap-2 p-2.5 rounded-xl border border-hairline bg-white text-xs font-medium text-espresso">
+              <i class="fa-solid fa-wallet text-champagne-dark text-sm"></i>
+              <span>雅叙余额账户</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 寄语 -->
+        <div>
+          <label class="block text-xs font-medium text-espresso mb-1.5">附言寄语（可选）</label>
+          <input
+            id="tip-message"
+            type="text"
+            placeholder="字句温润，读来很有力量。"
+            class="w-full px-3.5 py-2 rounded-xl bg-white border border-hairline text-xs sm:text-sm focus:outline-none focus:border-champagne"
+          />
+        </div>
+
+        <!-- 创作者分成与平台服务费说明（克制雅致） -->
+        <div class="rounded-2xl bg-white border border-hairline p-3.5 text-xs space-y-1.5">
+          <div class="flex items-center justify-between text-espresso">
+            <span>创作者实收分成</span>
+            <span id="tip-creator-share-val" class="font-semibold text-champagne-dark">¥24.64</span>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-taupe-muted">
+            <span>含平台技术与分发服务费</span>
+            <span id="tip-platform-fee-val">¥3.36</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="confirmPayment()"
+          class="w-full py-3 rounded-xl gold-btn text-sm font-medium flex items-center justify-center gap-2"
+        >
+          <i class="fa-solid fa-shield-halved text-xs"></i>
+          <span id="tip-confirm-btn-text">立即支付 ¥28.00</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 模态框 4：会员注册 / 登录 / 记忆档案弹窗 -->
+  <!-- ========================================================= -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-espresso/45 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-ivory border border-hairline rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-modal overflow-hidden">
+      <div class="px-6 py-4 bg-white border-b border-hairline flex items-center justify-between">
+        <div>
+          <h3 class="font-editorial text-xl font-semibold text-espresso">会员注册与记忆档案</h3>
+          <p class="text-xs text-taupe">自动记住您的身份偏好、常用付款方式与跨设备漫游状态</p>
+        </div>
+        <button type="button" onclick="closeModal('auth-modal')" class="w-8 h-8 rounded-full bg-ivory-soft hover:bg-ivory-deep flex items-center justify-center text-taupe hover:text-espresso">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="auth-form" onsubmit="handleSaveProfile(event)" class="p-6 overflow-y-auto space-y-4">
+        <div class="flex items-center gap-4">
+          <img
+            id="auth-avatar-preview"
+            src="https://placehold.co/96x96/F3E8CE/9F7B34?text=叙"
+            onerror="this.src='https://placehold.co/96x96/F3E8CE/9F7B34?text=叙'"
+            alt="头像预览"
+            class="w-16 h-16 rounded-2xl object-cover border border-champagne/60"
+          />
+          <div class="flex-1 space-y-1.5">
+            <label class="block text-xs font-medium text-espresso">头像链接或预设</label>
+            <input
+              id="auth-avatar-url"
+              type="text"
+              oninput="document.getElementById('auth-avatar-preview').src = this.value || 'https://placehold.co/96x96/F3E8CE/9F7B34?text=叙'"
+              class="w-full px-3 py-2 rounded-xl bg-white border border-hairline text-xs focus:outline-none focus:border-champagne"
+            />
+            <div class="flex gap-1.5">
+              <button type="button" onclick="applyPresetAvatar('https://placehold.co/96x96/F3E8CE/9F7B34?text=叙')" class="text-[11px] px-2 py-0.5 rounded bg-champagne-mist text-champagne-dark">香槟叙</button>
+              <button type="button" onclick="applyPresetAvatar('https://placehold.co/96x96/1E1B18/F3E8CE?text=雅')" class="text-[11px] px-2 py-0.5 rounded bg-champagne-mist text-champagne-dark">曜石雅</button>
+              <button type="button" onclick="applyPresetAvatar('https://placehold.co/96x96/EFE9DE/6E665F?text=墨')" class="text-[11px] px-2 py-0.5 rounded bg-champagne-mist text-champagne-dark">象牙墨</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-espresso mb-1">会员昵称 / 笔名</label>
+            <input
+              id="auth-name"
+              type="text"
+              required
+              placeholder="沈知微"
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-hairline text-sm focus:outline-none focus:border-champagne"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-espresso mb-1">邮箱或臻叙号</label>
+            <input
+              id="auth-handle"
+              type="text"
+              required
+              placeholder="zhiwei@zhenxu.art"
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-hairline text-sm focus:outline-none focus:border-champagne"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-espresso mb-1">个人简介 / 创作头衔</label>
+          <input
+            id="auth-bio"
+            type="text"
+            placeholder="独立撰稿人与纪实影像创作者，偏爱慢节奏生活美学"
+            class="w-full px-3.5 py-2 rounded-xl bg-white border border-hairline text-sm focus:outline-none focus:border-champagne"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-espresso mb-1">默认付款方式</label>
+            <select
+              id="auth-payment"
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-hairline text-sm focus:outline-none focus:border-champagne"
+            >
+              <option value="微信支付">微信支付</option>
+              <option value="支付宝">支付宝</option>
+              <option value="银联 / 国际卡">银联 / 国际卡</option>
+              <option value="雅叙余额账户">雅叙余额账户</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-espresso mb-1">创作者收款账号备注</label>
+            <input
+              id="auth-payout-acct"
+              type="text"
+              placeholder="尾号 8820 结算账户"
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-hairline text-sm focus:outline-none focus:border-champagne"
+            />
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-3">
+          <span class="text-[11px] text-taupe-muted">已开启自动记忆与云漫游索引</span>
+          <button type="submit" class="gold-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium">
+            保存并注册记忆
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 模态框 5：跨设备同步云端漫游控制台 -->
+  <!-- ========================================================= -->
+  <div id="cloud-modal" class="fixed inset-0 z-50 hidden bg-espresso/45 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-ivory border border-hairline rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-modal overflow-hidden">
+      <div class="px-6 py-4 bg-white border-b border-hairline flex items-center justify-between">
+        <div>
+          <h3 class="font-editorial text-xl font-semibold text-espresso">跨设备同步云端漫游</h3>
+          <p class="text-xs text-taupe">在不同设备间漫游您的个人档案、解锁长文、打赏账单与作品</p>
+        </div>
+        <button type="button" onclick="closeModal('cloud-modal')" class="w-8 h-8 rounded-full bg-ivory-soft hover:bg-ivory-deep flex items-center justify-center text-taupe hover:text-espresso">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5">
+        <div class="p-4 rounded-2xl bg-white border border-hairline space-y-3">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-semibold text-espresso">云端漫游空间密钥（Space Token）</label>
+            <button type="button" onclick="generateNewRoamingToken()" class="text-xs text-champagne-dark hover:underline">
+              生成新密钥
+            </button>
+          </div>
+          <div class="flex gap-2">
+            <input
+              id="cloud-token-input"
+              type="text"
+              class="flex-1 px-3.5 py-2 rounded-xl bg-ivory-soft border border-hairline text-xs sm:text-sm font-mono text-espresso focus:outline-none focus:border-champagne"
+            />
+            <button type="button" onclick="copyRoamingToken()" class="px-3.5 py-2 rounded-xl bg-ivory-soft hover:bg-ivory-deep border border-hairline text-xs font-medium text-espresso">
+              复制
+            </button>
+          </div>
+
+          <div>
+            <label class="block text-xs text-taupe mb-1">当前漫游设备标识</label>
+            <select id="cloud-device-select" class="w-full px-3 py-2 rounded-xl bg-ivory-soft border border-hairline text-xs text-espresso">
+              <option value="桌面浏览器 · macOS Safari">桌面浏览器 · macOS Safari</option>
+              <option value="iPad Pro · 臻叙雅阅端">iPad Pro · 臻叙雅阅端</option>
+              <option value="iPhone 17 Pro · 移动漫游端">iPhone 17 Pro · 移动漫游端</option>
+              <option value="Windows 工作站 · Chrome">Windows 工作站 · Chrome</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            <button
+              type="button"
+              onclick="syncToCloudNow(true)"
+              class="gold-btn py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-center gap-2"
+            >
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span>推送当前状态至云端</span>
+            </button>
+            <button
+              type="button"
+              onclick="pullFromCloudRoaming()"
+              class="py-2.5 px-4 rounded-xl bg-white hover:bg-champagne-mist border border-champagne/60 text-xs sm:text-sm font-medium text-espresso flex items-center justify-center gap-2 transition"
+            >
+              <i class="fa-solid fa-cloud-arrow-down text-champagne-dark"></i>
+              <span>从云端拉取漫游数据</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 导入 / 导出漫游数据包 -->
+        <div class="p-4 rounded-2xl bg-white border border-hairline space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-espresso">离线 / 跨端漫游快照包（JSON）</span>
+            <div class="flex gap-2">
+              <button type="button" onclick="exportRoamingSnapshot()" class="text-xs px-2.5 py-1 rounded-lg bg-champagne-mist text-champagne-dark font-medium">
+                导出快照
+              </button>
+              <button type="button" onclick="importRoamingSnapshot()" class="text-xs px-2.5 py-1 rounded-lg bg-ivory-soft text-espresso border border-hairline font-medium">
+                导入快照
+              </button>
+            </div>
+          </div>
+          <textarea
+            id="cloud-snapshot-box"
+            rows="3"
+            placeholder="点击“导出快照”生成漫游数据，或粘贴其他设备的快照 JSON 后点击“导入快照”..."
+            class="w-full px-3 py-2 rounded-xl bg-ivory-soft border border-hairline text-[11px] font-mono text-taupe focus:outline-none focus:border-champagne"
+          ></textarea>
+        </div>
+
+        <!-- 跨设备同步日志 -->
+        <div class="p-4 rounded-2xl bg-white border border-hairline">
+          <div class="text-xs font-semibold text-espresso mb-2.5">近期跨设备漫游记录</div>
+          <div id="cloud-logs-list" class="space-y-2 text-xs">
+            <!-- 动态填充 -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 模态框 6：创作者收益与结算账单弹窗 -->
+  <!-- ========================================================= -->
+  <div id="ledger-modal" class="fixed inset-0 z-50 hidden bg-espresso/45 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-ivory border border-hairline rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-modal overflow-hidden">
+      <div class="px-6 py-4 bg-white border-b border-hairline flex items-center justify-between">
+        <div>
+          <h3 class="font-editorial text-xl font-semibold text-espresso">创作者收益与结算中心</h3>
+          <p class="text-xs text-taupe">透明记录每一笔打赏与全文解锁，自动核算创作者分成与服务费</p>
+        </div>
+        <button type="button" onclick="closeModal('ledger-modal')" class="w-8 h-8 rounded-full bg-ivory-soft hover:bg-ivory-deep flex items-center justify-center text-taupe hover:text-espresso">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="ledger-body" class="p-6 overflow-y-auto space-y-5">
+        <!-- 动态填充账单统计与明细 -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 臻叙 ZHENXU 核心状态管理与持久化逻辑
+     * 包含：会员档案、跨设备云端漫游、作品（短文/长文/影像）、打赏/解锁账单与分成计算
+     */
+    const STORAGE_KEY = 'ZHENXU_STATE_V1';
+    const CLOUD_VAULT_PREFIX = 'ZHENXU_CLOUD_VAULT_';
+
+    // 默认初始数据
+    const DEFAULT_STATE = {
+      profile: {
+        name: '沈知微',
+        handle: 'zhiwei@zhenxu.art',
+        bio: '独立撰稿人与纪实影像创作者，偏爱象牙白与香槟金的静谧叙事。',
+        avatar: 'https://placehold.co/96x96/F3E8CE/9F7B34?text=叙',
+        preferredPayment: '微信支付',
+        payoutAccount: '尾号 8820 结算账户',
+        walletBalance: 520.0,
+        registered: true
+      },
+      roaming: {
+        token: 'ZX-SPACE-8842',
+        device: '桌面浏览器 · macOS Safari',
+        lastSyncAt: '刚刚 · 已同步',
+        logs: [
+          {
+            id: 'log-1',
+            device: 'iPad Pro · 臻叙雅阅端',
+            action: '拉取长文阅读进度与已解锁书架',
+            time: '今天 19:42'
+          },
+          {
+            id: 'log-2',
+            device: 'iPhone 17 Pro · 移动漫游端',
+            action: '同步随笔草稿与打赏偏好（微信支付）',
+            time: '今天 14:15'
+          }
+        ]
+      },
+      // 平台服务费率（默认 12%，创作者实收 88%，界面表达克制温和）
+      platformFeeRate: 0.12,
+      unlockedWorkIds: ['work-essay-1'],
+      likedWorkIds: ['work-short-1'],
+      works: [
+        {
+          id: 'work-short-1',
+          type: 'short',
+          title: '香槟色的黄昏，不必急着把所有情绪译成答案',
+          authorName: '顾清晏',
+          authorHandle: '@qingyan',
+          authorAvatar: 'https://placehold.co/80x80/F3E8CE/9F7B34?text=顾',
+          createdAt: '2 小时前',
+          tags: ['短文随笔', '静谧美学', '心境'],
+          content:
+            '真正高级的生活节奏，不是把日程表填满，而是在傍晚五点半光线转成暖香槟色时，允许自己停下来听一首老唱片，或者什么都不做。有些念头不必急着写完，留一点留白，才会有回声。',
+          likes: 148,
+          tipsTotal: 426.0,
+          comments: [
+            { author: '林晚照', text: '“留一点留白，才会有回声。”读着心静了许多。' }
+          ]
+        },
+        {
+          id: 'work-essay-1',
+          type: 'essay',
+          title: '克制的奢华：为什么东方雅致审美正在回归数字时代',
+          authorName: '沈知微',
+          authorHandle: '@zhiwei',
+          authorAvatar: 'https://placehold.co/80x80/1E1B18/F3E8CE?text=沈',
+          createdAt: '5 小时前',
+          tags: ['深度长文', '审美演进', '数字空间'],
+          previewChars: 170,
+          unlockPrice: 12.0,
+          content:
+            '当信息流变得喧嚣而拥挤，人们反而开始怀念纸张的纹理、微光的温度与呼吸般的版面留白。象牙白并非苍白，它像未漂白的宣纸与晨雾中的瓷胎，承载着沉静；香槟金亦非张扬的耀目，而是酒液微晃时折射出的温润光晕。\n\n在臻叙这样的创作空间里，短文是一瞬闪现的火花，长文是层层展开的建筑，而影像则是时间被折叠后的切片。创作者的劳动应当被温和而持久地尊重——不是靠廉价的流量喧哗，而是靠真正愿意为深度与诚意停留的读者。\n\n我们把复杂的商业逻辑藏在优雅的秩序之后：每一次打赏与解锁，都清晰流向创作者，同时为这座数字雅馆维持稳健运转。',
+          likes: 286,
+          tipsTotal: 1280.0,
+          comments: [
+            { author: '周明远', text: '版面与行距非常舒服，长文一口气读完毫无疲惫感。' }
+          ]
+        },
+        {
+          id: 'work-essay-2',
+          type: 'essay',
+          title: '从手工器物到云端漫游：个人数字记忆该如何被妥善安放',
+          authorName: '许若愚',
+          authorHandle: '@ruoyu',
+          authorAvatar: 'https://placehold.co/80x80/EFE9DE/6E665F?text=许',
+          createdAt: '昨天',
+          tags: ['数字记忆', '长文观察', '个人主权'],
+          previewChars: 165,
+          unlockPrice: 9.9,
+          content:
+            '过去我们把信件、票根与手记收进樟木箱，如今我们的思考散落在不同的屏幕与设备之间。跨设备云端漫游的意义，不只是数据的复制，更是让创作者与读者在任何终端打开页面时，都能无缝接续上一刻的阅读与灵感。\n\n好的工具应当像一位懂分寸的侍者：在你需要时随叫随到，在你不打扰时安静隐身。记忆被稳稳留存，创作便有了延绵不绝的根基。',
+          likes: 194,
+          tipsTotal: 864.0,
+          comments: []
+        },
+        {
+          id: 'work-video-1',
+          type: 'video',
+          title: '《晨光与瓷器》4K 氛围短片 · 器物光影纪实',
+          authorName: '陆屿白',
+          authorHandle: '@yubai',
+          authorAvatar: 'https://placehold.co/80x80/F3E8CE/9F7B34?text=陆',
+          createdAt: '1 天前',
+          tags: ['影像纪实', '光影短片', '器物'],
+          posterUrl: 'https://placehold.co/960x540/F5F1EA/9F7B34?text=ZHENXU+FILM+%C2%B7+%E6%99%A8%E5%85%89%E4%B8%8E%E7%93%B7%E5%99%A8',
+          videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+          durationLabel: '01:15',
+          content:
+            '清晨六点半的侧逆光穿过百叶窗，落在素白与香槟金釉面的器物之上。没有多余旁白，只有自然环境声与光影推移。您也可以在“发布作品”中选择本地视频文件直接上传播放。',
+          likes: 312,
+          tipsTotal: 1540.0,
+          comments: [
+            { author: '陈清漪', text: '光影质感非常干净，配乐与留白都恰到好处。' }
+          ]
+        }
+      ],
+      ledger: [
+        {
+          id: 'tx-101',
+          workTitle: '《晨光与瓷器》4K 氛围短片',
+          creatorName: '陆屿白',
+          grossAmount: 68.0,
+          paymentMethod: '微信支付',
+          message: '光影太美，支持影像创作者！',
+          time: '今天 16:20',
+          settled: true
+        },
+        {
+          id: 'tx-102',
+          workTitle: '克制的奢华：为什么东方雅致审美正在回归数字时代',
+          creatorName: '沈知微',
+          grossAmount: 28.0,
+          paymentMethod: '支付宝',
+          message: '非常认同长文里的留白哲学。',
+          time: '昨天 21:08',
+          settled: true
+        }
+      ]
+    };
+
+    let appState = loadAppState();
+    let currentCategory = 'all';
+    let currentSection = 'feed';
+    let activePublishType = 'short';
+    let uploadedVideoObjectUrl = '';
+    let uploadedVideoFileName = '';
+
+    // 当前打赏/解锁上下文
+    let paymentContext = {
+      mode: 'tip', // 'tip' | 'unlock'
+      workId: null,
+      amount: 28.0,
+      method: '微信支付'
+    };
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_STATE));
+          return structuredClone(DEFAULT_STATE);
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          profile: { ...DEFAULT_STATE.profile, ...(parsed.profile || {}) },
+          roaming: { ...DEFAULT_STATE.roaming, ...(parsed.roaming || {}) },
+          works: Array.isArray(parsed.works) && parsed.works.length ? parsed.works : structuredClone(DEFAULT_STATE.works),
+          ledger: Array.isArray(parsed.ledger) ? parsed.ledger : structuredClone(DEFAULT_STATE.ledger),
+          unlockedWorkIds: Array.isArray(parsed.unlockedWorkIds) ? parsed.unlockedWorkIds : ['work-essay-1'],
+          likedWorkIds: Array.isArray(parsed.likedWorkIds) ? parsed.likedWorkIds : []
+        };
+      } catch (err) {
+        console.error('读取本地记忆失败，回退默认数据：', err);
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function persistState(silent = false) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        updateHeaderAndHero();
+        if (!silent) {
+          renderWorks();
+          renderSalon();
+          renderSidebar();
+        }
+      } catch (err) {
+        console.error('保存本地记忆失败：', err);
+        showToast('存储空间提示：部分大体积本地视频仅在当前会话播放', 'info');
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const borderClass = type === 'info' ? 'border-champagne/60' : 'border-champagne';
+      el.className = `pointer-events-auto bg-white border ${borderClass} rounded-2xl px-4 py-3 shadow-modal text-xs sm:text-sm text-espresso flex items-center gap-2.5 transition-all`;
+      el.innerHTML = `
+        <i class="fa-solid ${type === 'info' ? 'fa-circle-info text-champagne-dark' : 'fa-check-circle text-emerald-600'}"></i>
+        <span>${escapeHtml(message)}</span>
+      `;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        setTimeout(() => el.remove(), 220);
+      }, 2800);
+    }
+
+    function escapeHtml(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatCurrency(num) {
+      return '¥' + Number(num || 0).toFixed(2);
+    }
+
+    function switchSection(section) {
+      currentSection = section;
+      const feedView = document.getElementById('view-feed');
+      const salonView = document.getElementById('view-salon');
+      const navFeed = document.getElementById('nav-feed');
+      const navSalon = document.getElementById('nav-salon');
+
+      if (section === 'salon') {
+        feedView.classList.add('hidden');
+        salonView.classList.remove('hidden');
+        navSalon.className = 'nav-pill px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition bg-white text-espresso shadow-xs border border-hairline';
+        navFeed.className = 'nav-pill px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition text-taupe hover:text-espresso';
+        renderSalon();
+      } else {
+        currentSection = 'feed';
+        salonView.classList.add('hidden');
+        feedView.classList.remove('hidden');
+        navFeed.className = 'nav-pill px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition bg-white text-espresso shadow-xs border border-hairline';
+        navSalon.className = 'nav-pill px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition text-taupe hover:text-espresso';
+        renderWorks();
+      }
+    }
+
+    function setCategoryFilter(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.filter-tab').forEach((btn) => {
+        const isActive = btn.getAttribute('data-filter') === cat;
+        btn.className = isActive
+          ? 'filter-tab px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition gold-btn shrink-0'
+          : 'filter-tab px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition bg-white text-taupe hover:text-espresso border border-hairline shrink-0';
+      });
+      renderWorks();
+    }
+
+    function getFilteredWorks() {
+      const query = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+      const sortBy = document.getElementById('sort-select')?.value || 'featured';
+
+      let list = appState.works.filter((w) => {
+        const matchesCat = currentCategory === 'all' || w.type === currentCategory;
+        const matchesQuery =
+          !query ||
+          w.title.toLowerCase().includes(query) ||
+          w.content.toLowerCase().includes(query) ||
+          w.authorName.toLowerCase().includes(query) ||
+          (w.tags || []).some((t) => t.toLowerCase().includes(query));
+        return matchesCat && matchesQuery;
+      });
+
+      if (sortBy === 'tips') {
+        list = [...list].sort((a, b) => (b.tipsTotal || 0) - (a.tipsTotal || 0));
+      } else if (sortBy === 'newest') {
+        list = [...list];
+      }
+      return list;
+    }
+
+    function getTypeBadge(type) {
+      if (type === 'short') {
+        return '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-champagne-mist text-champagne-dark border border-champagne/35">短文随笔</span>';
+      }
+      if (type === 'essay') {
+        return '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-ivory-soft text-espresso border border-hairline">深度长文</span>';
+      }
+      return '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-espresso text-champagne-pale">影像作品</span>';
+    }
+
+    function isEssayLocked(work) {
+      if (work.type !== 'essay') return false;
+      const price = Number(work.unlockPrice || 0);
+      if (price <= 0) return false;
+      return !appState.unlockedWorkIds.includes(work.id);
+    }
+
+    function renderWorks() {
+      const container = document.getElementById('works-container');
+      const works = getFilteredWorks();
+
+      if (!works.length) {
+        container.innerHTML = `
+          <div class="luxury-card rounded-3xl p-10 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-champagne-mist text-champagne-dark flex items-center justify-center mx-auto text-lg">
+              <i class="fa-regular fa-compass"></i>
+            </div>
+            <h3 class="font-editorial text-lg font-semibold text-espresso">暂无符合筛选条件的作品</h3>
+            <p class="text-xs text-taupe">您可以切换体裁标签、清空关键词，或亲自发布一篇新作品。</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = works
+        .map((work) => {
+          const liked = appState.likedWorkIds.includes(work.id);
+          const locked = isEssayLocked(work);
+          const previewText = locked
+            ? work.content.slice(0, work.previewChars || 160) + '……'
+            : work.content.length > 210
+            ? work.content.slice(0, 210) + '……'
+            : work.content;
+
+          let mediaBlock = '';
+          if (work.type === 'video') {
+            mediaBlock = `
+              <div class="mt-3.5 rounded-2xl overflow-hidden border border-hairline bg-espresso relative">
+                <video
+                  src="${escapeHtml(work.videoUrl || '')}"
+                  poster="${escapeHtml(work.posterUrl || '')}"
+                  controls
+                  preload="metadata"
+                  class="w-full max-h-80 object-cover bg-espresso"
+                ></video>
+                <div class="px-3.5 py-2 bg-white/95 border-t border-hairline flex items-center justify-between text-[11px] text-taupe">
+                  <span><i class="fa-solid fa-film text-champagne-dark mr-1.5"></i>${escapeHtml(work.durationLabel || '高清影像')}</span>
+                  <button type="button" onclick="openReaderModal('${work.id}')" class="text-champagne-dark font-medium hover:underline">
+                    沉浸剧场模式
+                  </button>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <article class="luxury-card rounded-3xl p-5 sm:p-6">
+              <div class="flex items-center justify-between gap-3 mb-3.5">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img
+                    src="${escapeHtml(work.authorAvatar || 'https://placehold.co/80x80/F3E8CE/9F7B34?text=叙')}"
+                    onerror="this.src='https://placehold.co/80x80/F3E8CE/9F7B34?text=叙'"
+                    alt="${escapeHtml(work.authorName)}"
+                    class="w-10 h-10 rounded-full object-cover border border-champagne/40 shrink-0"
+                  />
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-sm font-semibold text-espresso truncate">${escapeHtml(work.authorName)}</span>
+                      <span class="text-xs text-taupe-muted truncate">${escapeHtml(work.authorHandle || '')}</span>
+                    </div>
+                    <div class="text-[11px] text-taupe-muted">${escapeHtml(work.createdAt || '刚刚')}</div>
+                  </div>
+                </div>
+                ${getTypeBadge(work.type)}
+              </div>
+
+              <h2
+                onclick="openReaderModal('${work.id}')"
+                class="font-editorial text-lg sm:text-xl font-semibold text-espresso hover:text-champagne-dark cursor-pointer transition leading-snug mb-2"
+              >
+                ${escapeHtml(work.title)}
+              </h2>
+
+              <p class="font-editorial text-sm sm:text-[15px] text-espresso-light leading-relaxed whitespace-pre-line">
+                ${escapeHtml(previewText)}
+              </p>
+
+              ${mediaBlock}
+
+              ${
+                locked
+                  ? `
+                <div class="mt-3.5 p-3.5 rounded-2xl bg-champagne-mist/80 border border-champagne/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="text-xs text-espresso">
+                    <i class="fa-solid fa-lock text-champagne-dark mr-1.5"></i>
+                    本篇长文设置全文解锁（${formatCurrency(work.unlockPrice)}），解锁后跨设备同步阅读。
+                  </div>
+                  <button
+                    type="button"
+                    onclick="openUnlockModal('${work.id}')"
+                    class="gold-btn px-3.5 py-2 rounded-xl text-xs font-medium shrink-0"
+                  >
+                    解锁全文 ${formatCurrency(work.unlockPrice)}
+                  </button>
+                </div>
+              `
+                  : ''
+              }
+
+              <!-- 标签 -->
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                ${(work.tags || [])
+                  .map((tag) => `<span class="px-2.5 py-0.5 rounded-full bg-ivory-soft text-[11px] text-taupe"># ${escapeHtml(tag)}</span>`)
+                  .join('')}
+              </div>
+
+              <!-- 互动与打赏栏 -->
+              <div class="mt-4 pt-3.5 border-t border-hairline flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onclick="toggleLike('${work.id}')"
+                    class="px-3 py-1.5 rounded-xl border ${
+                      liked ? 'border-champagne bg-champagne-mist text-espresso font-medium' : 'border-hairline bg-white text-taupe hover:text-espresso'
+                    } transition flex items-center gap-1.5"
+                  >
+                    <i class="${liked ? 'fa-solid text-champagne-dark' : 'fa-regular'} fa-heart"></i>
+                    <span>${work.likes || 0}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onclick="openReaderModal('${work.id}')"
+                    class="px-3 py-1.5 rounded-xl border border-hairline bg-white text-taupe hover:text-espresso transition flex items-center gap-1.5"
+                  >
+                    <i class="fa-regular fa-comment"></i>
+                    <span>${work.type === 'essay' ? '阅读全文' : '详情与书评'} (${(work.comments || []).length})</span>
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                  <span class="text-[11px] text-taupe-muted">已获回响 ${formatCurrency(work.tipsTotal || 0)}</span>
+                  <button
+                    type="button"
+                    onclick="openTipModal('${work.id}')"
+                    class="px-3.5 py-1.5 rounded-xl bg-champagne-mist hover:bg-champagne-pale/80 border border-champagne/50 text-espresso font-medium transition flex items-center gap-1.5"
+                  >
+                    <i class="fa-solid fa-champagne-glasses text-champagne-dark text-xs"></i>
+                    <span>打赏</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function renderSalon() {
+      const grid = document.getElementById('salon-grid');
+      const salonWorks = appState.works.filter((w) => w.type === 'essay' || w.type === 'video');
+      grid.innerHTML = salonWorks
+        .map((w) => {
+          const locked = isEssayLocked(w);
+          return `
+            <div class="luxury-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  ${getTypeBadge(w.type)}
+                  <span class="text-xs text-taupe-muted">${escapeHtml(w.authorName)} · ${escapeHtml(w.createdAt)}</span>
+                </div>
+                <h3 class="font-editorial text-xl font-semibold text-espresso mb-2">${escapeHtml(w.title)}</h3>
+                ${
+                  w.type === 'video'
+                    ? `<video src="${escapeHtml(w.videoUrl || '')}" poster="${escapeHtml(w.posterUrl || '')}" controls preload="metadata" class="w-full h-48 object-cover rounded-2xl bg-espresso mb-3"></video>`
+                    : `<p class="font-editorial text-sm text-taupe leading-relaxed line-clamp-4">${escapeHtml(w.content)}</p>`
+                }
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-hairline">
+                <span class="text-xs text-champagne-dark font-medium">累计共鸣 ${formatCurrency(w.tipsTotal || 0)}</span>
+                <div class="flex gap-2">
+                  ${
+                    locked
+                      ? `<button type="button" onclick="openUnlockModal('${w.id}')" class="gold-btn px-3.5 py-1.5 rounded-xl text-xs font-medium">解锁 ${formatCurrency(w.unlockPrice)}</button>`
+                      : `<button type="button" onclick="openReaderModal('${w.id}')" class="px-3.5 py-1.5 rounded-xl bg-ivory-soft hover:bg-ivory-deep border border-hairline text-xs font-medium text-espresso">进入鉴赏</button>`
+                  }
+                  <button type="button" onclick="openTipModal('${w.id}')" class="px-3 py-1.5 rounded-xl bg-champagne-mist border border-champagne/40 text-xs font-medium text-espresso">打赏</button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderSidebar() {
+      const userCard = document.getElementById('sidebar-user-card');
+      const p = appState.profile;
+      userCard.innerHTML = `
+        <div class="flex items-center gap-3">
+          <img
+            src="${escapeHtml(p.avatar)}"
+            onerror="this.src='https://placehold.co/96x96/F3E8CE/9F7B34?text=叙'"
+            alt="${escapeHtml(p.name)}"
+            class="w-12 h-12 rounded-2xl object-cover border border-champagne/50"
+          />
+          <div class="min-w-0">
+            <div class="text-sm font-semibold text-espresso truncate">${escapeHtml(p.name)}</div>
+            <div class="text-[11px] text-taupe-muted truncate">${escapeHtml(p.handle)}</div>
+          </div>
+        </div>
+        <p class="text-xs text-taupe leading-relaxed">${escapeHtml(p.bio || '欢迎来到臻叙雅叙空间')}</p>
+        <div class="grid grid-cols-2 gap-2 pt-1 text-center">
+          <div class="p-2.5 rounded-xl bg-ivory-soft border border-hairline">
+            <div class="text-[11px] text-taupe-muted">雅叙余额</div>
+            <div class="text-sm font-semibold text-espresso mt-0.5">${formatCurrency(p.walletBalance)}</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-ivory-soft border border-hairline">
+            <div class="text-[11px] text-taupe-muted">常用支付</div>
+            <div class="text-xs font-semibold text-champagne-dark mt-1 truncate">${escapeHtml(p.preferredPayment || '微信支付')}</div>
+          </div>
+        </div>
+      `;
+
+      const creatorsEl = document.getElementById('top-creators-list');
+      const grouped = {};
+      appState.works.forEach((w) => {
+        if (!grouped[w.authorName]) {
+          grouped[w.authorName] = {
+            name: w.authorName,
+            avatar: w.authorAvatar,
+            total: 0
+          };
+        }
+        grouped[w.authorName].total += Number(w.tipsTotal || 0);
+      });
+      const ranked = Object.values(grouped).sort((a, b) => b.total - a.total).slice(0, 3);
+      creatorsEl.innerHTML = ranked
+        .map(
+          (c, idx) => `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-5 h-5 rounded-full bg-champagne-mist text-champagne-dark text-[11px] font-semibold flex items-center justify-center shrink-0">${idx + 1}</span>
+              <img
+                src="${escapeHtml(c.avatar || 'https://placehold.co/64x64/F3E8CE/9F7B34?text=叙')}"
+                onerror="this.src='https://placehold.co/64x64/F3E8CE/9F7B34?text=叙'"
+                alt="${escapeHtml(c.name)}"
+                class="w-8 h-8 rounded-full object-cover border border-hairline"
+              />
+              <span class="text-xs sm:text-sm font-medium text-espresso truncate">${escapeHtml(c.name)}</span>
+            </div>
+            <span class="text-xs font-semibold text-champagne-dark shrink-0">${formatCurrency(c.total)}</span>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function updateHeaderAndHero() {
+      const p = appState.profile;
+      document.getElementById('header-username').textContent = p.name || '注册 / 登录';
+      document.getElementById('header-avatar').src = p.avatar || 'https://placehold.co/64x64/F3E8CE/9F7B34?text=叙';
+      document.getElementById('hero-roaming-code').textContent = appState.roaming.token || 'ZX-SPACE-8842';
+      document.getElementById('hero-last-sync').textContent = `最近同步：${appState.roaming.lastSyncAt || '已就绪'}`;
+      document.getElementById('header-sync-label').textContent = `云端漫游 · ${appState.roaming.token}`;
+    }
+
+    function toggleLike(workId) {
+      const idx = appState.likedWorkIds.indexOf(workId);
+      const work = appState.works.find((w) => w.id === workId);
+      if (!work) return;
+      if (idx >= 0) {
+        appState.likedWorkIds.splice(idx, 1);
+        work.likes = Math.max(0, (work.likes || 0) - 1);
+      } else {
+        appState.likedWorkIds.push(workId);
+        work.likes = (work.likes || 0) + 1;
+      }
+      persistState();
+    }
+
+    function openReaderModal(workId) {
+      const work = appState.works.find((w) => w.id === workId);
+      if (!work) return;
+      if (isEssayLocked(work)) {
+        openUnlockModal(workId);
+        return;
+      }
+      const modal = document.getElementById('reader-modal');
+      const badge = document.getElementById('reader-badge');
+      const body = document.getElementById('reader-body');
+
+      badge.textContent =
+        work.type === 'video' ? '影像剧场鉴赏' : work.type === 'essay' ? '深度长文全篇阅读' : '短文随笔详览';
+
+      const paragraphs = String(work.content || '')
+        .split(/\n+/)
+        .filter(Boolean)
+        .map((p) => `<p>${escapeHtml(p)}</p>`)
+        .join('');
+
+      const videoHtml =
+        work.type === 'video'
+          ? `<video src="${escapeHtml(work.videoUrl || '')}" poster="${escapeHtml(work.posterUrl || '')}" controls autoplay class="w-full max-h-[420px] rounded-2xl bg-espresso object-contain mb-4"></video>`
+          : '';
+
+      const commentsHtml = (work.comments || [])
+        .map(
+          (c) => `
+          <div class="p-3 rounded-xl bg-white border border-hairline text-xs">
+            <span class="font-semibold text-espresso">${escapeHtml(c.author)}：</span>
+            <span class="text-taupe">${escapeHtml(c.text)}</span>
+          </div>
+        `
+        )
+        .join('');
+
+      body.innerHTML = `
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <img
+              src="${escapeHtml(work.authorAvatar || 'https://placehold.co/80x80/F3E8CE/9F7B34?text=叙')}"
+              onerror="this.src='https://placehold.co/80x80/F3E8CE/9F7B34?text=叙'"
+              class="w-10 h-10 rounded-full object-cover border border-champagne/40"
+            />
+            <div>
+              <div class="text-sm font-semibold text-espresso">${escapeHtml(work.authorName)}</div>
+              <div class="text-[11px] text-taupe-muted">${escapeHtml(work.createdAt || '')} · 累计回响 ${formatCurrency(work.tipsTotal || 0)}</div>
+            </div>
+          </div>
+          <button type="button" onclick="openTipModal('${work.id}')" class="gold-btn px-4 py-2 rounded-xl text-xs font-medium">
+            打赏作者
+          </button>
+        </div>
+
+        <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso leading-snug">${escapeHtml(work.title)}</h2>
+        ${videoHtml}
+
+        <div class="article-prose font-editorial text-base text-espresso-light">
+          ${paragraphs}
+        </div>
+
+        <div class="pt-4 border-t border-hairline space-y-3">
+          <div class="text-xs font-semibold text-espresso">读者雅评与留白</div>
+          <div class="space-y-2">${commentsHtml || '<div class="text-xs text-taupe-muted">暂无评论，欢迎留下第一条温润回应。</div>'}</div>
+          <div class="flex gap-2 pt-1">
+            <input id="reader-comment-input" type="text" placeholder="写下一句回应..." class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-hairline text-xs sm:text-sm focus:outline-none focus:border-champagne" />
+            <button type="button" onclick="addWorkComment('${work.id}')" class="px-4 py-2 rounded-xl bg-white hover:bg-champagne-mist border border-champagne/50 text-xs font-medium text-espresso">
+              发送
+            </button>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+    }
+
+    function addWorkComment(workId) {
+      const input = document.getElementById('reader-comment-input');
+      const text = (input?.value || '').trim();
+      if (!text) return;
+      const work = appState.works.find((w) => w.id === workId);
+      if (!work) return;
+      work.comments = work.comments || [];
+      work.comments.push({
+        author: appState.profile.name || '雅客',
+        text
+      });
+      persistState();
+      openReaderModal(workId);
+      showToast('已发布雅评并记忆');
+    }
+
+    function openPublishModal(defaultType = 'short') {
+      selectPublishType(defaultType);
+      document.getElementById('publish-modal').classList.remove('hidden');
+    }
+
+    function selectPublishType(type) {
+      activePublishType = type;
+      document.querySelectorAll('.pub-type-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-type') === type;
+        btn.className = active
+          ? 'pub-type-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium border border-champagne bg-champagne-mist text-espresso'
+          : 'pub-type-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium border border-hairline bg-white text-taupe';
+      });
+      document.getElementById('pub-video-section').classList.toggle('hidden', type !== 'video');
+      document.getElementById('pub-paywall-section').classList.toggle('hidden', type !== 'essay');
+      document.getElementById('pub-content-label').textContent =
+        type === 'essay' ? '深度长文正文' : type === 'video' ? '影像创作手记与解说' : '短文随笔内容';
+    }
+
+    function handleVideoFileChange(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (uploadedVideoObjectUrl) {
+        URL.revokeObjectURL(uploadedVideoObjectUrl);
+      }
+      uploadedVideoObjectUrl = URL.createObjectURL(file);
+      uploadedVideoFileName = file.name;
+      const wrap = document.getElementById('pub-video-preview-wrap');
+      const videoEl = document.getElementById('pub-video-preview');
+      const metaEl = document.getElementById('pub-video-meta');
+      videoEl.src = uploadedVideoObjectUrl;
+      metaEl.textContent = `已载入本地视频：${file.name}（${(file.size / (1024 * 1024)).toFixed(1)} MB）`;
+      wrap.classList.remove('hidden');
+    }
+
+    function handlePublishSubmit(event) {
+      event.preventDefault();
+      const title = document.getElementById('pub-title').value.trim();
+      const tagsRaw = document.getElementById('pub-tags').value.trim();
+      const content = document.getElementById('pub-content').value.trim();
+      if (!title || !content) return;
+
+      const tags = tagsRaw
+        ? tagsRaw.split(/[,，]/).map((s) => s.trim()).filter(Boolean)
+        : [activePublishType === 'video' ? '影像' : activePublishType === 'essay' ? '长文' : '短文'];
+
+      const customUrl = document.getElementById('pub-video-url').value.trim();
+      const finalVideoUrl =
+        uploadedVideoObjectUrl ||
+        customUrl ||
+        'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4';
+
+      const newWork = {
+        id: 'work-' + Date.now(),
+        type: activePublishType,
+        title,
+        authorName: appState.profile.name || '沈知微',
+        authorHandle: appState.profile.handle || '@zhenxu',
+        authorAvatar: appState.profile.avatar,
+        createdAt: '刚刚',
+        tags,
+        content,
+        unlockPrice: activePublishType === 'essay' ? Number(document.getElementById('pub-unlock-price').value || 0) : 0,
+        previewChars: activePublishType === 'essay' ? Number(document.getElementById('pub-preview-chars').value || 160) : 160,
+        videoUrl: activePublishType === 'video' ? finalVideoUrl : '',
+        posterUrl: 'https://placehold.co/960x540/F5F1EA/9F7B34?text=ZHENXU+CREATION',
+        durationLabel: uploadedVideoFileName ? `本地：${uploadedVideoFileName}` : '精选影像',
+        likes: 1,
+        tipsTotal: 0,
+        comments: []
+      };
+
+      appState.works.unshift(newWork);
+      uploadedVideoObjectUrl = '';
+      uploadedVideoFileName = '';
+      document.getElementById('publish-form').reset();
+      document.getElementById('pub-video-preview-wrap').classList.add('hidden');
+      closeModal('publish-modal');
+      persistState();
+      showToast('作品已发布并存入本地与漫游记忆');
+    }
+
+    function openTipModal(workId) {
+      const work = appState.works.find((w) => w.id === workId);
+      if (!work) return;
+      const defaultAmt = 28;
+      paymentContext = {
+        mode: 'tip',
+        workId,
+        amount: defaultAmt,
+        method: appState.profile.preferredPayment || '微信支付'
+      };
+      document.getElementById('tip-modal-title').textContent = `打赏 · ${work.authorName}`;
+      document.getElementById('tip-modal-subtitle').textContent = `作品：《${work.title}》`;
+      document.getElementById('tip-custom-amount').value = defaultAmt;
+      selectPaymentMethod(paymentContext.method);
+      updateTipAllocationPreview();
+      document.getElementById('tip-modal').classList.remove('hidden');
+    }
+
+    function openUnlockModal(workId) {
+      const work = appState.works.find((w) => w.id === workId);
+      if (!work) return;
+      const price = Number(work.unlockPrice || 9.9);
+      paymentContext = {
+        mode: 'unlock',
+        workId,
+        amount: price,
+        method: appState.profile.preferredPayment || '微信支付'
+      };
+      document.getElementById('tip-modal-title').textContent = `解锁深度长文`;
+      document.getElementById('tip-modal-subtitle').textContent = `《${work.title}》 · 作者 ${work.authorName}`;
+      document.getElementById('tip-custom-amount').value = price;
+      selectPaymentMethod(paymentContext.method);
+      updateTipAllocationPreview();
+      document.getElementById('tip-modal').classList.remove('hidden');
+    }
+
+    function setTipAmount(val) {
+      document.getElementById('tip-custom-amount').value = val;
+      document.querySelectorAll('.tip-preset').forEach((btn) => {
+        const active = Number(btn.textContent.replace('¥', '')) === Number(val);
+        btn.className = active
+          ? 'tip-preset py-2.5 rounded-xl border border-champagne bg-champagne-mist text-xs sm:text-sm font-semibold text-espresso'
+          : 'tip-preset py-2.5 rounded-xl border border-hairline bg-white text-xs sm:text-sm font-semibold text-espresso hover:border-champagne';
+      });
+      updateTipAllocationPreview();
+    }
+
+    function selectPaymentMethod(method) {
+      paymentContext.method = method;
+      document.querySelectorAll('.pay-method-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-pay') === method;
+        btn.className = active
+          ? 'pay-method-btn flex items-center gap-2 p-2.5 rounded-xl border border-champagne bg-champagne-mist text-xs font-medium text-espresso'
+          : 'pay-method-btn flex items-center gap-2 p-2.5 rounded-xl border border-hairline bg-white text-xs font-medium text-espresso';
+      });
+    }
+
+    function updateTipAllocationPreview() {
+      const amt = Math.max(0.1, Number(document.getElementById('tip-custom-amount').value || 0));
+      paymentContext.amount = amt;
+      const rate = Number(appState.platformFeeRate || 0.12);
+      const fee = amt * rate;
+      const creatorShare = amt - fee;
+      document.getElementById('tip-creator-share-val').textContent = formatCurrency(creatorShare);
+      document.getElementById('tip-platform-fee-val').textContent = formatCurrency(fee);
+      document.getElementById('tip-confirm-btn-text').textContent =
+        `${paymentContext.mode === 'unlock' ? '解锁并支付' : '立即打赏'} ${formatCurrency(amt)}`;
+    }
+
+    function confirmPayment() {
+      const work = appState.works.find((w) => w.id === paymentContext.workId);
+      if (!work) return;
+      const amount = Math.max(0.1, Number(document.getElementById('tip-custom-amount').value || paymentContext.amount));
+      const msg = (document.getElementById('tip-message').value || '').trim();
+
+      if (paymentContext.method === '雅叙余额账户') {
+        if (Number(appState.profile.walletBalance || 0) < amount) {
+          showToast('雅叙余额不足，请切换微信支付、支付宝或银联卡', 'info');
+          return;
+        }
+        appState.profile.walletBalance = Number((appState.profile.walletBalance - amount).toFixed(2));
+      }
+
+      work.tipsTotal = Number(((work.tipsTotal || 0) + amount).toFixed(2));
+      if (paymentContext.mode === 'unlock' && !appState.unlockedWorkIds.includes(work.id)) {
+        appState.unlockedWorkIds.push(work.id);
+      }
+
+      appState.ledger.unshift({
+        id: 'tx-' + Date.now(),
+        workTitle: (paymentContext.mode === 'unlock' ? '[全文解锁] ' : '[打赏] ') + work.title,
+        creatorName: work.authorName,
+        grossAmount: amount,
+        paymentMethod: paymentContext.method,
+        message: msg || (paymentContext.mode === 'unlock' ? '解锁深度长文阅读' : '感谢创作分享'),
+        time: '刚刚',
+        settled: true
+      });
+
+      document.getElementById('tip-message').value = '';
+      closeModal('tip-modal');
+      persistState();
+      showToast(`${paymentContext.method}支付 ${formatCurrency(amount)} 成功，已同步账单`);
+      if (paymentContext.mode === 'unlock') {
+        openReaderModal(work.id);
+      }
+    }
+
+    function openAuthModal() {
+      const p = appState.profile;
+      document.getElementById('auth-name').value = p.name || '';
+      document.getElementById('auth-handle').value = p.handle || '';
+      document.getElementById('auth-bio').value = p.bio || '';
+      document.getElementById('auth-avatar-url').value = p.avatar || '';
+      document.getElementById('auth-avatar-preview').src = p.avatar || 'https://placehold.co/96x96/F3E8CE/9F7B34?text=叙';
+      document.getElementById('auth-payment').value = p.preferredPayment || '微信支付';
+      document.getElementById('auth-payout-acct').value = p.payoutAccount || '';
+      document.getElementById('auth-modal').classList.remove('hidden');
+    }
+
+    function applyPresetAvatar(url) {
+      document.getElementById('auth-avatar-url').value = url;
+      document.getElementById('auth-avatar-preview').src = url;
+    }
+
+    function handleSaveProfile(event) {
+      event.preventDefault();
+      appState.profile = {
+        ...appState.profile,
+        name: document.getElementById('auth-name').value.trim(),
+        handle: document.getElementById('auth-handle').value.trim(),
+        bio: document.getElementById('auth-bio').value.trim(),
+        avatar: document.getElementById('auth-avatar-url').value.trim() || 'https://placehold.co/96x96/F3E8CE/9F7B34?text=叙',
+        preferredPayment: document.getElementById('auth-payment').value,
+        payoutAccount: document.getElementById('auth-payout-acct').value.trim(),
+        registered: true
+      };
+      closeModal('auth-modal');
+      persistState();
+      showToast('会员档案已保存并开启自动记忆');
+    }
+
+    // 跨设备同步云端漫游
+    function openCloudModal() {
+      document.getElementById('cloud-token-input').value = appState.roaming.token || 'ZX-SPACE-8842';
+      document.getElementById('cloud-device-select').value = appState.roaming.device || '桌面浏览器 · macOS Safari';
+      renderCloudLogs();
+      document.getElementById('cloud-modal').classList.remove('hidden');
+    }
+
+    function generateNewRoamingToken() {
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      const token = `ZX-SPACE-${rand}`;
+      document.getElementById('cloud-token-input').value = token;
+    }
+
+    function copyRoamingToken() {
+      const input = document.getElementById('cloud-token-input');
+      input.select();
+      try {
+        document.execCommand('copy');
+        showToast('已复制云端漫游密钥');
+      } catch (e) {
+        showToast('请手动复制密钥', 'info');
+      }
+    }
+
+    function syncToCloudNow(notify = true) {
+      const token = (document.getElementById('cloud-token-input')?.value || appState.roaming.token || 'ZX-SPACE-8842').trim();
+      const device = document.getElementById('cloud-device-select')?.value || appState.roaming.device;
+      const nowStr = new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+
+      appState.roaming.token = token;
+      appState.roaming.device = device;
+      appState.roaming.lastSyncAt = `今天 ${nowStr}`;
+      appState.roaming.logs = appState.roaming.logs || [];
+      appState.roaming.logs.unshift({
+        id: 'log-' + Date.now(),
+        device,
+        action: `推送档案、已解锁长文(${appState.unlockedWorkIds.length}篇)与账单至云端`,
+        time: `今天 ${nowStr}`
+      });
+      appState.roaming.logs = appState.roaming.logs.slice(0, 8);
+
+      try {
+        localStorage.setItem(CLOUD_VAULT_PREFIX + token, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('云端空间写入受限：', e);
+      }
+
+      persistState();
+      renderCloudLogs();
+      if (notify) {
+        showToast(`已通过 ${token} 同步至云端漫游`);
+      }
+    }
+
+    function pullFromCloudRoaming() {
+      const token = (document.getElementById('cloud-token-input')?.value || appState.roaming.token || 'ZX-SPACE-8842').trim();
+      const device = document.getElementById('cloud-device-select')?.value || appState.roaming.device;
+      const nowStr = new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+
+      try {
+        const cloudRaw = localStorage.getItem(CLOUD_VAULT_PREFIX + token);
+        if (cloudRaw) {
+          const pulled = JSON.parse(cloudRaw);
+          appState = {
+            ...appState,
+            ...pulled,
+            roaming: {
+              ...appState.roaming,
+              ...(pulled.roaming || {}),
+              token,
+              device,
+              lastSyncAt: `今天 ${nowStr}（已拉取）`,
+              logs: [
+                {
+                  id: 'log-' + Date.now(),
+                  device,
+                  action: `从云端空间 ${token} 拉取漫游数据`,
+                  time: `今天 ${nowStr}`
+                },
+                ...(pulled.roaming?.logs || appState.roaming.logs || [])
+              ].slice(0, 8)
+            }
+          };
+          persistState();
+          renderCloudLogs();
+          showToast(`已从云端漫游空间 ${token} 恢复数据`);
+          return;
+        }
+      } catch (e) {
+        console.error('拉取云端漫游失败：', e);
+      }
+
+      // 若该密钥尚无历史快照，自动为其初始化一份云端空间并提示
+      localStorage.setItem(CLOUD_VAULT_PREFIX + token, JSON.stringify(appState));
+      appState.roaming.token = token;
+      appState.roaming.lastSyncAt = `今天 ${nowStr}（已建空间）`;
+      persistState();
+      renderCloudLogs();
+      showToast(`已为密钥 ${token} 创建并同步云端漫游空间`);
+    }
+
+    function exportRoamingSnapshot() {
+      const box = document.getElementById('cloud-snapshot-box');
+      box.value = JSON.stringify({
+        token: appState.roaming.token,
+        profile: appState.profile,
+        unlockedWorkIds: appState.unlockedWorkIds,
+        ledger: appState.ledger,
+        exportedAt: new Date().toISOString()
+      });
+      showToast('已生成跨设备漫游快照 JSON');
+    }
+
+    function importRoamingSnapshot() {
+      const box = document.getElementById('cloud-snapshot-box');
+      const raw = (box.value || '').trim();
+      if (!raw) {
+        showToast('请先粘贴漫游快照 JSON', 'info');
+        return;
+      }
+      try {
+        const data = JSON.parse(raw);
+        if (data.profile) appState.profile = { ...appState.profile, ...data.profile };
+        if (Array.isArray(data.unlockedWorkIds)) appState.unlockedWorkIds = data.unlockedWorkIds;
+        if (Array.isArray(data.ledger)) appState.ledger = data.ledger;
+        if (data.token) appState.roaming.token = data.token;
+        persistState();
+        showToast('快照导入成功，记忆与权益已同步');
+      } catch (e) {
+        showToast('JSON 格式无效，请检查后重试', 'info');
+      }
+    }
+
+    function renderCloudLogs() {
+      const el = document.getElementById('cloud-logs-list');
+      const logs = appState.roaming.logs || [];
+      el.innerHTML = logs
+        .map(
+          (l) => `
+          <div class="flex items-start justify-between gap-3 p-2.5 rounded-xl bg-ivory-soft border border-hairline">
+            <div>
+              <div class="font-medium text-espresso">${escapeHtml(l.device)}</div>
+              <div class="text-taupe mt-0.5">${escapeHtml(l.action)}</div>
+            </div>
+            <span class="text-[11px] text-taupe-muted shrink-0">${escapeHtml(l.time)}</span>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    // 创作者收益与结算账单
+    function openLedgerModal() {
+      const body = document.getElementById('ledger-body');
+      const rate = Number(appState.platformFeeRate || 0.12);
+      const totalGross = appState.ledger.reduce((acc, item) => acc + Number(item.grossAmount || 0), 0);
+      const totalPlatformFee = totalGross * rate;
+      const totalCreatorNet = totalGross - totalPlatformFee;
+
+      const rows = appState.ledger
+        .map((tx) => {
+          const fee = Number(tx.grossAmount || 0) * rate;
+          const net = Number(tx.grossAmount || 0) - fee;
+          return `
+            <div class="p-3.5 rounded-2xl bg-white border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+              <div class="space-y-1">
+                <div class="font-semibold text-espresso">${escapeHtml(tx.workTitle)}</div>
+                <div class="text-taupe-muted">创作者：${escapeHtml(tx.creatorName)} · 支付：${escapeHtml(tx.paymentMethod)} · ${escapeHtml(tx.time)}</div>
+                <div class="text-taupe italic">“${escapeHtml(tx.message || '')}”</div>
+              </div>
+              <div class="sm:text-right shrink-0">
+                <div class="text-sm font-semibold text-champagne-dark">创作者分成 ${formatCurrency(net)}</div>
+                <div class="text-[11px] text-taupe-muted">总额 ${formatCurrency(tx.grossAmount)} · 服务费 ${formatCurrency(fee)}</div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      body.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-4 rounded-2xl bg-white border border-hairline">
+            <div class="text-xs text-taupe-muted">打赏与解锁流水</div>
+            <div class="text-xl font-semibold text-espresso mt-1">${formatCurrency(totalGross)}</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-champagne-mist/70 border border-champagne/40">
+            <div class="text-xs text-champagne-dark">创作者实收分成（${Math.round((1 - rate) * 100)}%）</div>
+            <div class="text-xl font-semibold text-espresso mt-1">${formatCurrency(totalCreatorNet)}</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-hairline">
+            <div class="text-xs text-taupe-muted">平台技术服务费（${Math.round(rate * 100)}%）</div>
+            <div class="text-xl font-semibold text-taupe mt-1">${formatCurrency(totalPlatformFee)}</div>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-white border border-hairline flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="text-taupe">服务费率调节：</span>
+            <select id="ledger-fee-rate" onchange="updatePlatformFeeRate(this.value)" class="px-2.5 py-1 rounded-lg bg-ivory-soft border border-hairline text-espresso">
+              <option value="0.05" ${rate === 0.05 ? 'selected' : ''}>5% 雅叙扶持费率</option>
+              <option value="0.10" ${rate === 0.1 ? 'selected' : ''}>10% 标准服务费率</option>
+              <option value="0.12" ${rate === 0.12 ? 'selected' : ''}>12% 精选分发费率</option>
+              <option value="0.15" ${rate === 0.15 ? 'selected' : ''}>15% 全托管运营费率</option>
+            </select>
+          </div>
+          <button type="button" onclick="requestCreatorPayout()" class="gold-btn px-4 py-2 rounded-xl text-xs font-medium">
+            申请结算至 ${escapeHtml(appState.profile.payoutAccount || '默认账户')}
+          </button>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="text-xs font-semibold text-espresso">交易与分成明细</div>
+          ${rows || '<div class="text-xs text-taupe-muted">暂无交易记录</div>'}
+        </div>
+      `;
+
+      document.getElementById('ledger-modal').classList.remove('hidden');
+    }
+
+    function updatePlatformFeeRate(val) {
+      appState.platformFeeRate = Number(val) || 0.12;
+      persistState(true);
+      updateTipAllocationPreview();
+      openLedgerModal();
+      showToast('已更新服务费与分成计算比例');
+    }
+
+    function requestCreatorPayout() {
+      const rate = Number(appState.platformFeeRate || 0.12);
+      const totalGross = appState.ledger.reduce((acc, item) => acc + Number(item.grossAmount || 0), 0);
+      const net = totalGross * (1 - rate);
+      showToast(`已提交 ${formatCurrency(net)} 结算申请至 ${appState.profile.payoutAccount || '默认账户'}`);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    // 初始化渲染
+    window.addEventListener('DOMContentLoaded', () => {
+      updateHeaderAndHero();
+      renderWorks();
+      renderSalon();
+      renderSidebar();
+      syncToCloudNow(false);
+    });
+  </script>
+</body>
+</html>
